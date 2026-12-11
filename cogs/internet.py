@@ -657,8 +657,7 @@ class Internet(commands.Cog):
     @commands.cooldown(1, 20, commands.BucketType.user)
     async def translate(self, ctx, *, query: str):
         async with ctx.typing():
-            partial = functools.partial(self.translator.translate, query)
-            translated = await self.bot.loop.run_in_executor(None, partial)
+            translated = await self.translator.translate(query)
 
             src_lang = LANGUAGES.get(translated.src.lower(), "???").title()
             dest_lang = LANGUAGES.get(translated.dest.lower(), "???").title()
@@ -673,8 +672,7 @@ class Internet(commands.Cog):
         if not message.content:
             return await interaction.response.send_message("There is no text to translate in this message.", ephemeral=True)
 
-        partial = functools.partial(self.translator.translate, message.content)
-        translated = await self.bot.loop.run_in_executor(None, partial)
+        translated = await self.translator.translate(message.content)
 
         src_lang = LANGUAGES.get(translated.src.lower(), "???").title()
         dest_lang = LANGUAGES.get(translated.dest.lower(), "???").title()

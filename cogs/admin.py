@@ -119,7 +119,7 @@ class Admin(commands.Cog):
                     try:
                         await self.bot.reload_extension(module)
                     except commands.ExtensionNotLoaded:
-                        self.bot.load_extension(module)
+                        await self.bot.load_extension(module)
                     results.append((True, module))
                 except:
                     results.append((False, module))
@@ -136,7 +136,7 @@ class Admin(commands.Cog):
         await ctx.send(message)
 
     @commands.command(description="Executes a sql query on the database")
-    async def sql(self, ctx, *, code: codeblocks.codeblock_converter):
+    async def sql(self, ctx, *, code: codeblocks.Codeblock):
         _, query = code
 
         execute = query.count(";") > 1
@@ -216,7 +216,7 @@ class Admin(commands.Cog):
             until = datetime.datetime.fromtimestamp(blacklisted, tz=datetime.UTC)
             await ctx.send(f"Entity is blacklisted until {discord.utils.format_dt(until)}")
 
-    @commands.command(description="Removes a user or server from the blacklist", aiases=["unblock"])
+    @commands.command(description="Removes a user or server from the blacklist", aliases=["unblock"])
     async def unblacklist(self, ctx, *, entity: Union[discord.User, discord.Guild, discord.Object]):
         if await self.bot.get_blacklisted(entity) is None:
             return await ctx.send("\N{CROSS MARK} Entity is not blacklisted")

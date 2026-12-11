@@ -14,7 +14,7 @@ class ShortTime:
     """Attempts to parse a time using regex."""
 
     regex = re.compile(
-        """(?:(?P<years>[0-9]+)(?:years?|year|y))?\s?
+        r"""(?:(?P<years>[0-9]+)(?:years?|year|y))?\s?
            (?:(?P<months>[0-9]+)(?:months?|month|mo))?\s?
            (?:(?P<weeks>[0-9]+)(?:weeks?|week|w))?\s?
            (?:(?P<days>[0-9]+)(?:days?|day|d))?\s?

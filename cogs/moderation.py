@@ -169,7 +169,7 @@ class Spammer:
         self.infractions = infractions
 
 class SpamDetector:
-    emoji_regex = re.compile("<:(\w+):(\d+)>")
+    emoji_regex = re.compile(r"<:(\w+):(\d+)>")
     url_regex = re.compile(r"(?i)\b((?:https?://|www\d{0,3}[.]|[a-z0-9.\-]+[.][a-z]{2,4}/)(?:[^\s()<>]+|\(([^\s()<>]+|(\([^\s()<>]+\)))*\))+(?:\(([^\s()<>]+|(\([^\s()<>]+\)))*\)|[^\s`!()\[\]{};:'\".,<>?«»""‘’]))")
 
     def __init__(self, bot):
@@ -724,14 +724,14 @@ class Moderation(commands.Cog):
                 checks.append(lambda message: any(message.endswith(end) for end in args.ends))
 
             if args.emojis:
-                regex = re.compile("<a?:\w+:\d+>")
+                regex = re.compiler(r"<a?:\w+:\d+>")
                 checks.append(lambda message: regex.search(message.content))
             if args.bots:
                 checks.append(lambda message: message.author.bot)
             if args.embeds:
                 checks.append(lambda message: len(message.embeds) != 0)
             if args.files:
-                chekcs.append(lambda message: len(message.attachments) != 0)
+                checks.append(lambda message: len(message.attachments) != 0)
             if args.reactions:
                 checks.append(lambda message: len(message.reactions) != 0)
 
